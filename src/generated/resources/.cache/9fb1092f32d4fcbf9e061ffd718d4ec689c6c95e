@@ -1,0 +1,11 @@
+// 1.21.1	2026-12-04T00:00:17.10248	Recipes
+fb08def3440513871b80cc47607bd9c5f7f645e8 data/ars_nouveau/advancement/recipes/misc/greater_experience_gem.json
+d716ad1505d540f0a57ab2b090cdb4b61afe804a data/ars_nouveau/recipe/greater_experience_gem.json
+0a3c86703a1f7e3cdab0b22604bdacc9311cb162 data/sauce/advancement/recipes/misc/arcane_plinth.json
+8e6cd9a7abec0b1715ae9e5863606cc0fb287d63 data/sauce/advancement/recipes/misc/book_of_friends.json
+70ec271d00d453699b4eeb8ae3350f2f95c75b9c data/sauce/advancement/recipes/misc/grand_experience_gem.json
+1354e41b3dfddb118b2aef5ee830cfd8cd646447 data/sauce/advancement/recipes/misc/supreme_experience_gem.json
+83ae0706f7da88bc4e71e20cd62f7f017ccce752 data/sauce/recipe/arcane_plinth.json
+bc5657d7396be7cf6160a9cb23fd01c8126379d1 data/sauce/recipe/book_of_friends.json
+c09fecc481a7160a90f626245e3231a8cbfa17ac data/sauce/recipe/grand_experience_gem.json
+cf31f3a20919a31963e9a4b6c0b023b3d17ada2f data/sauce/recipe/supreme_experience_gem.json

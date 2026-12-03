@@ -1,6 +1,7 @@
 package com.alexthw.sauce.datagen;
 
 import com.alexthw.sauce.Sauce;
+import com.alexthw.sauce.registry.ModRegistry;
 import com.hollingsworth.arsnouveau.common.crafting.recipes.EnchantingApparatusRecipe;
 import com.hollingsworth.arsnouveau.common.crafting.recipes.GlyphRecipe;
 import com.hollingsworth.arsnouveau.common.crafting.recipes.ImbuementRecipe;
@@ -8,11 +9,23 @@ import com.hollingsworth.arsnouveau.common.datagen.ApparatusRecipeBuilder;
 import com.hollingsworth.arsnouveau.common.datagen.ApparatusRecipeProvider;
 import com.hollingsworth.arsnouveau.common.datagen.GlyphRecipeProvider;
 import com.hollingsworth.arsnouveau.common.datagen.ImbuementRecipeProvider;
+import com.hollingsworth.arsnouveau.common.lib.LibBlockNames;
+import com.hollingsworth.arsnouveau.setup.registry.BlockRegistry;
+import com.hollingsworth.arsnouveau.setup.registry.ItemsRegistry;
 import com.mojang.serialization.JsonOps;
+import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DataProvider;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.file.Path;
@@ -23,9 +36,51 @@ import java.util.concurrent.CompletableFuture;
 import static com.alexthw.sauce.datagen.Setup.provider;
 import static com.hollingsworth.arsnouveau.setup.registry.RegistryHelper.getRegistryName;
 
-public class ArsProviders {
+public class SauceRecipeProviders {
 
     static String root = Sauce.MODID;
+
+    public static class ShapedProvider extends RecipeProvider {
+        public ShapedProvider(DataGenerator pGenerator, CompletableFuture<HolderLookup.Provider> provider) {
+            super(pGenerator.getPackOutput(), provider);
+        }
+
+        @Override
+        protected void buildRecipes(@NotNull RecipeOutput consumer) {
+            shapelessBuilder(ItemsRegistry.GREATER_EXPERIENCE_GEM, 4)
+                    .requires(ModRegistry.GRAND_EXPERIENCE_GEM.get())
+                    .save(consumer);
+            shapelessBuilder(ModRegistry.GRAND_EXPERIENCE_GEM.get(), 4)
+                    .requires(ModRegistry.SUPREME_EXPERIENCE_GEM.get())
+                    .save(consumer);
+            shapelessBuilder(ModRegistry.SUPREME_EXPERIENCE_GEM.get())
+                    .requires(ModRegistry.GRAND_EXPERIENCE_GEM.get(), 4)
+                    .save(consumer);
+            shapelessBuilder(ModRegistry.FRIEND_BOOK.get())
+                    .requires(Items.BOOK).requires(ItemsRegistry.STARBUNCLE_SHARD)
+                    .unlockedBy("has_journal", InventoryChangeTrigger.TriggerInstance.hasItems(ItemsRegistry.WORN_NOTEBOOK))
+                    .save(consumer);
+            shapedBuilder(ModRegistry.ARCANE_PLINTH.get())
+                    .define('S', BlockRegistry.getBlock(LibBlockNames.SOURCESTONE))
+                    .define('P', BlockRegistry.ARCANE_PEDESTAL)
+                    .pattern("SSS").pattern("SPS").pattern("SSS")
+                    .unlockedBy("has_journal", InventoryChangeTrigger.TriggerInstance.hasItems(ItemsRegistry.WORN_NOTEBOOK))
+                    .save(consumer);
+        }
+
+
+        public static ShapedRecipeBuilder shapedBuilder(ItemLike result) {
+            return ShapedRecipeBuilder.shaped(RecipeCategory.MISC, result);
+        }
+
+        public static ShapelessRecipeBuilder shapelessBuilder(ItemLike result) {
+            return shapelessBuilder(result, 1);
+        }
+
+        public static ShapelessRecipeBuilder shapelessBuilder(ItemLike result, int resultCount) {
+            return ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, result, resultCount).unlockedBy("has_journal", InventoryChangeTrigger.TriggerInstance.hasItems(ItemsRegistry.WORN_NOTEBOOK));
+        }
+    }
 
     public static class GlyphProvider extends GlyphRecipeProvider {
 

@@ -24,6 +24,8 @@ public class SauceLangProvider extends LanguageProvider {
         add("ars_nouveau.rune.rune_necromancy", "Anima Rune");
         add("item.sauce.anima_essence", "Anima Essence");
         add("item.sauce.book_of_friends", "Book of Friends");
+        add("item.sauce.grand_experience_gem", "Grand Experience Gem");
+        add("item.sauce.supreme_experience_gem", "Supreme Experience Gem");
 
         add("curios.modifiers.an_focus", "While in spell focus slot:");
         add("curios.modifiers.bangle", "While in bangle slot:");

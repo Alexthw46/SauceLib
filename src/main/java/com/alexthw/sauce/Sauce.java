@@ -109,6 +109,8 @@ public class Sauce {
         event.accept(ModRegistry.ANIMA_ESSENCE.get());
         event.accept(ModRegistry.ARCANE_PLINTH.get());
         event.accept(ModRegistry.FRIEND_BOOK.get());
+        event.accept(ModRegistry.GRAND_EXPERIENCE_GEM.get());
+        event.accept(ModRegistry.SUPREME_EXPERIENCE_GEM.get());
     }
 
     public void registerCapabilities(RegisterCapabilitiesEvent event) {

@@ -7,7 +7,8 @@
     32
   ],
   "textures": {
-    "2": "sauce:block/arcane_plinth"
+    "2": "sauce:block/arcane_plinth",
+    "particle": "sauce:block/arcane_plinth"
   },
   "elements": [
     {
@@ -2574,18 +2575,18 @@
         0.625
       ]
     },
-    "head": {
-      "translation": [
-        0,
-        14.5,
-        0
-      ]
-    },
     "fixed": {
       "scale": [
         0.5,
         0.5,
         0.5
+      ]
+    },
+    "on_shelf": {
+      "rotation": [
+        0,
+        -180,
+        0
       ]
     }
   },

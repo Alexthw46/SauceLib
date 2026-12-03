@@ -13,6 +13,7 @@ import com.alexthw.sauce.common.recipe.ElementalArmorRecipe;
 import com.hollingsworth.arsnouveau.ArsNouveau;
 import com.hollingsworth.arsnouveau.api.perk.PerkAttributes;
 import com.hollingsworth.arsnouveau.common.block.tile.ArcanePedestalTile;
+import com.hollingsworth.arsnouveau.common.items.ExperienceGem;
 import com.hollingsworth.arsnouveau.common.potions.PublicEffect;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
@@ -132,6 +133,18 @@ public class ModRegistry {
 
     public static final DeferredHolder<Item, ? extends Item> ANIMA_ESSENCE = ITEMS.register("anima_essence", () -> new NecroEssence());
     public static final DeferredHolder<Item, ? extends Item> FRIEND_BOOK = ITEMS.register("book_of_friends", () -> new FriendBookItem(singleItemProperties()));
+    public static final DeferredHolder<Item, ExperienceGem> GRAND_EXPERIENCE_GEM = ITEMS.register("grand_experience_gem", () -> new ExperienceGem() {
+        @Override
+        public int getValue() {
+            return 48;
+        }
+    });
+    public static final DeferredHolder<Item, ExperienceGem> SUPREME_EXPERIENCE_GEM = ITEMS.register("supreme_experience_gem", () -> new ExperienceGem() {
+        @Override
+        public int getValue() {
+            return 192;
+        }
+    });
 
     // SCHOOL ATTRIBUTES
     public static final DeferredHolder<Attribute, Attribute> SUMMON_POWER = PerkAttributes.registerAttribute(

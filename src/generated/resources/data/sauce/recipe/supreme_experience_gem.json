@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sauce:grand_experience_gem"
+    },
+    {
+      "item": "sauce:grand_experience_gem"
+    },
+    {
+      "item": "sauce:grand_experience_gem"
+    },
+    {
+      "item": "sauce:grand_experience_gem"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sauce:supreme_experience_gem"
+  }
+}

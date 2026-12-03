@@ -4,7 +4,6 @@ import com.alexthw.sauce.common.block.FocusEnhancedSpellTurretTile;
 import com.hollingsworth.arsnouveau.ArsNouveau;
 import com.hollingsworth.arsnouveau.client.renderer.item.GenericItemBlockRenderer;
 import com.hollingsworth.arsnouveau.client.renderer.tile.ArsGeoBlockRenderer;
-import com.hollingsworth.arsnouveau.common.block.tile.RotatingTurretTile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -15,10 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
-import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.GeoModel;
-
-import java.util.Optional;
 
 public class FocusTurretRenderer extends ArsGeoBlockRenderer<FocusEnhancedSpellTurretTile> {
 
@@ -75,14 +71,12 @@ public class FocusTurretRenderer extends ArsGeoBlockRenderer<FocusEnhancedSpellT
         @Override
         public void setCustomAnimations(T animatable, long instanceId, AnimationState<T> animationState) {
             super.setCustomAnimations(animatable, instanceId, animationState);
-            Optional<GeoBone> master = this.getBone("spell_turret");
-            if (master.isEmpty()) return;
-            master.get().setRotX(0);
-            master.get().setRotY(0);
-            if (animatable instanceof RotatingTurretTile tile) {
-                master.get().setRotY((tile.getRotationX() + 90) * Mth.DEG_TO_RAD);
-                master.get().setRotX(tile.getRotationY() * Mth.DEG_TO_RAD);
-            }
+            this.getBone("spell_turret").ifPresent(
+                    master -> {
+                        master.setRotX(0);
+                        master.setRotY(0);
+                    }
+            );
         }
 
         @Override
@@ -99,6 +93,7 @@ public class FocusTurretRenderer extends ArsGeoBlockRenderer<FocusEnhancedSpellT
         public ResourceLocation getAnimationResource(T t) {
             return ResourceLocation.fromNamespaceAndPath(ArsNouveau.MODID, "animations/basic_spell_turret_animations.json");
         }
+
     }
 
 }

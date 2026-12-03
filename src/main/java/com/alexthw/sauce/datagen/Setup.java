@@ -25,6 +25,7 @@ public class Setup {
         output = gen.getPackOutput();
 
         gen.addProvider(event.includeClient(), new SauceModelProvider.ItemModels(gen, existingFileHelper));
+        gen.addProvider(event.includeServer(), new SauceRecipeProviders.ShapedProvider(gen, provider));
 //        gen.addProvider(event.includeServer(), new ArsProviders.ImbuementProvider(gen));
 //        gen.addProvider(event.includeServer(), new ArsProviders.GlyphProvider(gen));
 //        gen.addProvider(event.includeServer(), new ArsProviders.EnchantingAppProvider(gen));
