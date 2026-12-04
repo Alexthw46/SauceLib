@@ -1,3 +1,8 @@
+**Sauce 0.0.77**
+
+- Added Supreme and Grand Experience Gems
+- Updated API to support Ars 5.14+
+
 **Sauce 0.0.73**
 
 - Fix crash on servers
