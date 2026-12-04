@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static com.alexthw.sauce.Sauce.prefix;
+import static com.hollingsworth.arsnouveau.common.datagen.ItemTagProvider.SUMMON_SHARDS_TAG;
 
 public class SauceTags {
 
@@ -32,7 +33,9 @@ public class SauceTags {
 
     public static final TagKey<Item> CURIO_SPELL_FOCUS = curiosTag("an_focus");
     public static final TagKey<Item> CURIO_BANGLE = curiosTag("bracelet");
-    public static final TagKey<Item> SUMMON_SHARDS = ItemTags.create(ResourceLocation.fromNamespaceAndPath(ArsNouveau.MODID, "magic_shards"));
+
+    @Deprecated(forRemoval = true)
+    public static final TagKey<Item> SUMMON_SHARDS = SUMMON_SHARDS_TAG;
     public static final TagKey<Item> SPELLBOOK = ItemTags.create(ResourceLocation.fromNamespaceAndPath(ArsNouveau.MODID, "spellbook"));
     public static final TagKey<Item> PRISM_LENS = ItemTags.create(ResourceLocation.fromNamespaceAndPath(ArsNouveau.MODID, "spell_prism_lens"));
     public static final TagKey<Item> ANIMA_ESSENCE = ItemTags.create(prefix("anima_essence"));
