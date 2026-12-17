@@ -3,11 +3,20 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "sauce:supreme_experience_gem"
+      "item": "ars_nouveau:greater_experience_gem"
+    },
+    {
+      "item": "ars_nouveau:greater_experience_gem"
+    },
+    {
+      "item": "ars_nouveau:greater_experience_gem"
+    },
+    {
+      "item": "ars_nouveau:greater_experience_gem"
     }
   ],
   "result": {
-    "count": 4,
+    "count": 1,
     "id": "sauce:grand_experience_gem"
   }
 }

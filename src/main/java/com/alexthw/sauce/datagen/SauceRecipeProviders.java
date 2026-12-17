@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import static com.alexthw.sauce.Sauce.prefix;
 import static com.alexthw.sauce.datagen.Setup.provider;
 import static com.hollingsworth.arsnouveau.setup.registry.RegistryHelper.getRegistryName;
 
@@ -49,12 +50,15 @@ public class SauceRecipeProviders {
         protected void buildRecipes(@NotNull RecipeOutput consumer) {
             shapelessBuilder(ItemsRegistry.GREATER_EXPERIENCE_GEM, 4)
                     .requires(ModRegistry.GRAND_EXPERIENCE_GEM.get())
-                    .save(consumer);
+                    .save(consumer, prefix("unpack_grand_gem"));
             shapelessBuilder(ModRegistry.GRAND_EXPERIENCE_GEM.get(), 4)
                     .requires(ModRegistry.SUPREME_EXPERIENCE_GEM.get())
-                    .save(consumer);
+                    .save(consumer, prefix("unpack_supreme_gem"));
             shapelessBuilder(ModRegistry.SUPREME_EXPERIENCE_GEM.get())
                     .requires(ModRegistry.GRAND_EXPERIENCE_GEM.get(), 4)
+                    .save(consumer);
+            shapelessBuilder(ModRegistry.GRAND_EXPERIENCE_GEM.get())
+                    .requires(ItemsRegistry.GREATER_EXPERIENCE_GEM.get(), 4)
                     .save(consumer);
             shapelessBuilder(ModRegistry.FRIEND_BOOK.get())
                     .requires(Items.BOOK).requires(ItemsRegistry.STARBUNCLE_SHARD)
