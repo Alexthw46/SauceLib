@@ -19,6 +19,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
@@ -133,18 +134,18 @@ public class ModRegistry {
 
     public static final DeferredHolder<Item, ? extends Item> ANIMA_ESSENCE = ITEMS.register("anima_essence", () -> new NecroEssence());
     public static final DeferredHolder<Item, ? extends Item> FRIEND_BOOK = ITEMS.register("book_of_friends", () -> new FriendBookItem(singleItemProperties()));
-    public static final DeferredHolder<Item, ExperienceGem> GRAND_EXPERIENCE_GEM = ITEMS.register("grand_experience_gem", () -> new ExperienceGem() {
+    public static final DeferredHolder<Item, ExperienceGem> GRAND_EXPERIENCE_GEM = ITEMS.register("grand_experience_gem", () -> (ExperienceGem) new ExperienceGem() {
         @Override
         public int getValue() {
             return 48;
         }
-    });
-    public static final DeferredHolder<Item, ExperienceGem> SUPREME_EXPERIENCE_GEM = ITEMS.register("supreme_experience_gem", () -> new ExperienceGem() {
+    }.withTooltip(Component.translatable("ars_nouveau.tooltip.exp_gem")));
+    public static final DeferredHolder<Item, ExperienceGem> SUPREME_EXPERIENCE_GEM = ITEMS.register("supreme_experience_gem", () -> (ExperienceGem) new ExperienceGem() {
         @Override
         public int getValue() {
             return 192;
         }
-    });
+    }.withTooltip(Component.translatable("ars_nouveau.tooltip.exp_gem")));
 
     // SCHOOL ATTRIBUTES
     public static final DeferredHolder<Attribute, Attribute> SUMMON_POWER = PerkAttributes.registerAttribute(
